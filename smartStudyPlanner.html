@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="smartStudyPlanner.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Smart Study Planner</h1>
+            <p>Organize your academic journey with style and efficiency</p>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('tasks')">📝 Tasks</button>
+                <button class="tab" onclick="showTab('schedule')">📅 Schedule</button>
+                <button class="tab" onclick="showTab('progress')">📊 Progress</button>
+            </div>
+
+            <div id="tasks-tab" class="tab-content active">
+                <div class="form-section">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Create New Task</h2>
+                    <form id="task-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="task-title">Task Title</label>
+                                <input type="text" id="task-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-subject">Subject</label>
+                                <input type="text" id="task-subject" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="task-due-date">Due Date</label>
+                                <input type="datetime-local" id="task-due-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="task-priority">Priority</label>
+                                <select id="task-priority" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-description">Description</label>
+                            <textarea id="task-description" rows="3"
+                                placeholder="Add task details, notes, or reminders..."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Add Task</button>
+                    </form>
+                </div>
+
+                <div id="tasks-list">
+                    <div class="empty-state">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">📝</div>
+                        <h3>No tasks yet</h3>
+                        <p>Create your first study task to get started!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="schedule-tab" class="tab-content">
+                <div class="form-section">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Study Session Scheduler</h2>
+                    <form id="schedule-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="session-subject">Subject</label>
+                                <input type="text" id="session-subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="session-date">Date</label>
+                                <input type="date" id="session-date" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="session-start">Start Time</label>
+                                <input type="time" id="session-start" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="session-end">End Time</label>
+                                <input type="time" id="session-end" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="session-notes">Session Notes</label>
+                            <textarea id="session-notes" rows="2"
+                                placeholder="What will you study? Any specific goals?"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Schedule Session</button>
+                    </form>
+                </div>
+
+                <div class="timeline" id="schedule-timeline">
+                    <div class="empty-state">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">📅</div>
+                        <h3>No study sessions scheduled</h3>
+                        <p>Plan your study sessions to maximize productivity!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="progress-tab" class="tab-content">
+                <div class="progress-section">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">Your Study Progress</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-tasks">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completed-tasks">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="pending-tasks">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completion-rate">0%</div>
+                            <div class="stat-label">Completion Rate</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 20px 0 10px 0; color: #2c3e50;">Overall Progress</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="overall-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="smartStudyPlanner.js"></script>
+</body>
+
+</html>
